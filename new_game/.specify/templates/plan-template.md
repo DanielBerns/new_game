@@ -31,7 +31,10 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+*   **Code Quality**: Is the code clean, readable, and well-documented?
+*   **Rigorous Testing**: Are comprehensive tests (unit, integration, e2e) planned for all new functionality?
+*   **Consistent User Experience**: Does the plan account for adherence to the established design system and UX patterns?
+*   **Simplicity**: Is the proposed solution the simplest possible approach? Is there any unnecessary complexity?
 
 ## Project Structure
 

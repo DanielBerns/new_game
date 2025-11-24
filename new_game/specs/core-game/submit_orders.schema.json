@@ -1,0 +1,74 @@
+{
+  "$id": "https://example.com/schemas/submit_orders.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "submit_orders",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tick_target", "orders"],
+  "properties": {
+    "tick_target": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Server applies orders at this tick if received before deadline."
+    },
+    "orders": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/Move" },
+          { "$ref": "#/$defs/Produce" },
+          { "$ref": "#/$defs/Disband" },
+          { "$ref": "#/$defs/SetRally" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "UnitType": {
+      "type": "string",
+      "enum": ["LightInfantry", "Scout", "Armored", "Mechanized", "SpecialForces", "Chief"]
+    },
+    "Move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "unit_id", "dest_q", "dest_r"],
+      "properties": {
+        "type": { "const": "Move" },
+        "unit_id": { "type": "string", "minLength": 1 },
+        "dest_q": { "type": "integer" },
+        "dest_r": { "type": "integer" }
+      }
+    },
+    "Produce": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "facility_id", "unit_type"],
+      "properties": {
+        "type": { "const": "Produce" },
+        "facility_id": { "type": "string", "minLength": 1 },
+        "unit_type": { "$ref": "#/$defs/UnitType" }
+      }
+    },
+    "Disband": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "unit_id"],
+      "properties": {
+        "type": { "const": "Disband" },
+        "unit_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "SetRally": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "facility_id", "q", "r"],
+      "properties": {
+        "type": { "const": "SetRally" },
+        "facility_id": { "type": "string", "minLength": 1 },
+        "q": { "type": "integer" },
+        "r": { "type": "integer" }
+      }
+    }
+  }
+}

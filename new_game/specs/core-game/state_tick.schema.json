@@ -1,0 +1,135 @@
+{
+  "$id": "https://example.com/schemas/state_tick.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "state_tick",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tick_id", "you", "visible_hexes", "events"],
+  "properties": {
+    "tick_id": { "type": "integer", "minimum": 0 },
+    "you": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_id", "resources", "facilities", "units"],
+      "properties": {
+        "player_id": { "type": "string", "minLength": 1 },
+        "resources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["M", "F", "I"],
+          "properties": {
+            "M": { "type": "integer", "minimum": 0 },
+            "F": { "type": "integer", "minimum": 0 },
+            "I": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "facilities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Facility" }
+        },
+        "units": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Unit" }
+        }
+      }
+    },
+    "visible_hexes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["q", "r", "terrain"],
+        "properties": {
+          "q": { "type": "integer" },
+          "r": { "type": "integer" },
+          "terrain": {
+            "type": "string",
+            "enum": ["Plains", "Hills", "Forest", "City", "Impassable"]
+          },
+          "owner_id": { "type": "string" },
+          "enemy_unit_counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "total": { "type": "integer", "minimum": 0 },
+              "by_type": {
+                "type": "object",
+                "additionalProperties": { "type": "integer", "minimum": 0 },
+                "propertyNames": { "pattern": "^(LightInfantry|Scout|Armored|Mechanized|SpecialForces|Chief)$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["type", "at"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["Combat", "Capture", "UnitBuilt", "ChiefEliminated", "OrderRejected"]
+          },
+          "at": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["q", "r"],
+            "properties": {
+              "q": { "type": "integer" },
+              "r": { "type": "integer" }
+            }
+          },
+          "details": { "type": "object" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "type", "q", "r", "hp", "mp", "vision"],
+      "properties": {
+        "unit_id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": ["LightInfantry", "Scout", "Armored", "Mechanized", "SpecialForces", "Chief"]
+        },
+        "q": { "type": "integer" },
+        "r": { "type": "integer" },
+        "hp": { "type": "integer", "minimum": 0 },
+        "mp": { "type": "integer", "minimum": 0 },
+        "vision": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "Facility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facility_id", "q", "r", "slots", "production_queue"],
+      "properties": {
+        "facility_id": { "type": "string", "minLength": 1 },
+        "q": { "type": "integer" },
+        "r": { "type": "integer" },
+        "slots": { "type": "integer", "minimum": 1 },
+        "production_queue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["unit_type", "ticks_remaining"],
+            "properties": {
+              "unit_type": {
+                "type": "string",
+                "enum": ["LightInfantry", "Scout", "Armored", "Mechanized", "SpecialForces", "Chief"]
+              },
+              "ticks_remaining": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

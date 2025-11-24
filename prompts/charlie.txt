@@ -1,0 +1,54 @@
+# Game Development Prompt
+
+## Overview
+Develop a strategic multiplayer game set in a limited flat world represented by an hexagonal grid. Players control territories, manage resources, and engage in tactical warfare to achieve victory by defeating opponents' chiefs.
+
+## Game Features
+
+### 1. Game World
+- **Hexagonal Grid**: The game world is composed of hexagonal cells.
+- **Limited Space**: The map is finite, encouraging strategic management of territory and resources.
+
+### 2. Players and Zones
+- **Multiple Players**: Several players compete against each other.
+- **Contiguous Zones**: Each player starts with a contiguous zone consisting of a defined number of hexagonal cells.
+- **Equal Start**: All players begin with the same number of hexagonal cells.
+
+### 3. Warriors
+- **Types of Warriors**: Players can develop various types of warriors:
+   -  Armored (high strength, slow movement)
+   -  Scouts (high vision, fast movement)
+   -  Special Forces (balanced stats)
+   -  Light Infantry (cheap, balanced)
+   -  Mechanized (expensive, strong)
+   -  Chief (victory condition unit)
+     
+
+   
+- **Resource Management**: Players must utilize available resources in their zones to create and upgrade their warriors.
+
+### 4. Strategic Decisions
+- **Warrior Allocation**: Players must decide on the quantity, type, and distribution of their warriors within their zones.
+- **Chief Warrior**: Each player has one chief warrior that acts as the target for opponents.
+
+### 5. Objectives
+- **Capture/Eliminate Chiefs**: The primary goal for each player is to capture or eliminate the chief warriors of other players.
+
+### 6. Real-Time Map
+- **Dynamic Map**: Players have access to a real-time map showing the quantities of their warriors at the frontiers of their zones.
+- **Scouting Mechanism**: Scouts can see beyond the immediate frontier, with a defined radius for visibility.
+
+### 7. Game Mechanics
+- **Discrete Steps**: The game progresses in discrete time steps where players make movement decisions for their warriors.
+- **Combat Rules**: When warriors from different players meet in a hexagonal cell, a combat situation arises, governed by specific rules for capturing and killing.
+
+### 8. Player Interaction
+- **Scripted Players**: Players are represented by scripts that interact with a central server, allowing for automated strategic decision-making.
+  
+### 9. Battle Dashboard
+- **Visual Interface**: A dashboard will be provided for players to view ongoing battles, warrior statistics, and overall game status.
+
+## Conclusion
+This game will combine strategic territory management with real-time tactical combat, providing players with an engaging and competitive experience. The focus on resource management, warrior diversity, and player interaction will create a dynamic gaming environment. 
+
+

@@ -1,50 +1,53 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 → 1.0.0
+- Added sections:
+  - I. Code Quality
+  - II. Rigorous Testing
+  - III. Consistent User Experience
+  - IV. Simplicity
+- Removed sections:
+  - [PRINCIPLE_1_NAME]
+  - [PRINCIPLE_2_NAME]
+  - [PRINCIPLE_3_NAME]
+  - [PRINCIPLE_4_NAME]
+  - [PRINCIPLE_5_NAME]
+  - [SECTION_2_NAME]
+  - [SECTION_3_NAME]
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md
+  - ✅ .specify/templates/spec-template.md
+  - ✅ .specify/templates/tasks-template.md
+- Follow-up TODOs:
+  - TODO(RATIFICATION_DATE): Determine the original adoption date.
+-->
+# new_game Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Code Quality
+Code must be clean, maintainable, and well-documented. Follow established coding standards and best practices for the language and framework in use. Rationale: High code quality reduces bugs, improves developer productivity, and lowers long-term maintenance costs.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Rigorous Testing
+All new features and bug fixes must be accompanied by comprehensive tests. This includes unit, integration, and end-to-end tests as appropriate. A high level of test coverage is expected and will be enforced by quality gates. Rationale: Rigorous testing ensures software reliability and correctness, and provides a safety net for future refactoring.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Consistent User Experience
+The user interface and user experience must be consistent across the entire application. Adhere to the established design system and UX patterns. Deviations must be explicitly justified and approved. Rationale: A consistent UX improves usability, reduces user confusion, and strengthens brand identity.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
-
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### IV. Simplicity
+Strive for simplicity in design and implementation. Avoid unnecessary complexity and follow the "You Ain't Gonna Need It" (YAGNI) principle. Solutions should be as simple as possible, but no simpler. Rationale: Simple systems are easier to understand, maintain, and debug.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution is the supreme governing document for this project. It defines the non-negotiable principles and rules that all contributors must follow. All project artifacts, including code, documentation, and infrastructure, must comply with this constitution.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Amendment Process
+Amendments to this constitution require a formal proposal, review, and approval process. The process must include an impact analysis and a migration plan for existing systems.
+
+### Versioning
+This constitution follows Semantic Versioning 2.0.0.
+- **MAJOR** version change for backward-incompatible changes.
+- **MINOR** version change for adding functionality in a backward-compatible manner.
+- **PATCH** version change for backward-compatible bug fixes and clarifications.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): Determine the original adoption date. | **Last Amended**: 2025-11-23
